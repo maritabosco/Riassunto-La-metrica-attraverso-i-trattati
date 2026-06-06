@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La metrica attraverso i trattati — Riassunti per capitolo</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f5f0e8;
+    --ink: #1a1208;
+    --sepia: #4a3520;
+    --rust: #8b3a1a;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --cream: #faf7f0;
+    --border: #c8b89a;
+    --shadow: rgba(74, 53, 32, 0.18);
+    --tab-active: #3d2b0f;
+    --tab-hover: #5c3d16;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(184,134,11,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(139,58,26,0.05) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--tab-active);
+    background-image: linear-gradient(135deg, #2a1c08 0%, #3d2b0f 40%, #5c3d16 100%);
+    padding: 48px 48px 36px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--gold);
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 5 L35 20 L50 20 L38 30 L43 45 L30 36 L17 45 L22 30 L10 20 L25 20Z' fill='none' stroke='rgba(212,168,67,0.08)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+  .header-ornament {
+    text-align: center;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    opacity: 0.7;
+    margin-bottom: 16px;
+    font-family: 'Cinzel', serif;
+  }
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.6rem);
+    font-weight: 600;
+    color: var(--gold-light);
+    text-align: center;
+    line-height: 1.25;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+  }
+  .header h1 em {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1em;
+    color: #e8d5a0;
+  }
+  .header-subtitle {
+    text-align: center;
+    color: rgba(212,168,67,0.75);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-family: 'EB Garamond', serif;
+    margin-bottom: 6px;
+  }
+  .header-meta {
+    text-align: center;
+    color: rgba(212,168,67,0.5);
+    font-size: 0.9rem;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+  }
+  .header-divider {
+    margin: 20px auto 0;
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+    opacity: 0.5;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ─── TAB NAV ─── */
+  .tabs-wrapper {
+    margin-top: 36px;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-left: 4px;
+    opacity: 0.8;
+  }
+
+  .tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    padding: 10px 18px 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    color: var(--sepia);
+    cursor: pointer;
+    position: relative;
+    bottom: -2px;
+    border-radius: 4px 4px 0 0;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover {
+    background: rgba(74,53,32,0.06);
+    color: var(--tab-hover);
+    border-color: var(--border);
+  }
+  .tab-btn.active {
+    background: var(--cream);
+    border-color: var(--border);
+    border-bottom-color: var(--cream);
+    color: var(--rust);
+    font-weight: 600;
+    z-index: 2;
+  }
+  .tab-btn .tab-num {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.62rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    line-height: 18px;
+    text-align: center;
+    margin-right: 6px;
+    font-family: 'EB Garamond', serif;
+    vertical-align: middle;
+    margin-top: -2px;
+    transition: background 0.2s;
+  }
+  .tab-btn.active .tab-num,
+  .tab-btn:hover .tab-num {
+    background: var(--rust);
+  }
+
+  /* ─── TAB PANELS ─── */
+  .tab-panel {
+    display: none;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    animation: fadeIn 0.3s ease;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-inner {
+    padding: 40px 48px 44px;
+  }
+
+  /* ─── PANEL HEADER ─── */
+  .panel-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-num {
+    flex-shrink: 0;
+    font-family: 'Cinzel', serif;
+    font-size: 3.2rem;
+    font-weight: 600;
+    color: var(--border);
+    line-height: 1;
+    user-select: none;
+    letter-spacing: -2px;
+  }
+  .panel-titles { flex: 1; }
+  .panel-part {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .panel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+    font-weight: 600;
+    color: var(--tab-active);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .panel-title em {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .panel-author {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--sepia);
+    letter-spacing: 1px;
+  }
+  .panel-author span {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    letter-spacing: 0;
+    color: rgba(74,53,32,0.6);
+    margin-left: 6px;
+  }
+
+  /* ─── CONTENT SECTIONS ─── */
+  .content-section {
+    margin-bottom: 30px;
+  }
+  .content-section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  .content-text {
+    font-size: 1.08rem;
+    line-height: 1.82;
+    color: var(--ink);
+    text-align: justify;
+    hyphens: auto;
+  }
+  .content-text p { margin-bottom: 1em; }
+  .content-text p:last-child { margin-bottom: 0; }
+  .content-text strong {
+    font-weight: 600;
+    color: var(--sepia);
+  }
+  .content-text em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  /* ─── KEY CONCEPTS ─── */
+  .key-concepts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .concept-tag {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--sepia);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .concept-tag:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  /* ─── PULLQUOTE ─── */
+  .pullquote {
+    margin: 24px 0;
+    padding: 20px 28px;
+    border-left: 3px solid var(--gold);
+    background: rgba(184,134,11,0.04);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--sepia);
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    font-style: normal;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ─── INFO BOX ─── */
+  .info-box {
+    background: rgba(139,58,26,0.05);
+    border: 1px solid rgba(139,58,26,0.2);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 0.95rem;
+    color: var(--sepia);
+    line-height: 1.65;
+  }
+  .info-box strong {
+    color: var(--rust);
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* ─── TWO COLUMNS ─── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin: 20px 0;
+  }
+  @media (max-width: 680px) {
+    .two-col { grid-template-columns: 1fr; }
+    .panel-inner { padding: 24px 20px; }
+    .panel-header { flex-direction: column; gap: 12px; }
+    .panel-num { font-size: 2rem; }
+    .tabs-nav { gap: 2px; }
+    .tab-btn { padding: 8px 12px 10px; font-size: 0.7rem; }
+  }
+
+  .col-box {
+    background: rgba(74,53,32,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 18px;
+  }
+  .col-box h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .col-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .col-box ul li {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--ink);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(200,184,154,0.4);
+  }
+  .col-box ul li:last-child { border-bottom: none; }
+  .col-box ul li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.5rem;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--sepia);
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-ornament">✦ &nbsp; PADOVA UNIVERSITY PRESS &nbsp; ✦</div>
+  <h1><em>La metrica attraverso i trattati</em></h1>
+  <div class="header-subtitle">a cura di Elena Coppo e Francesco Roncen</div>
+  <div class="header-meta">ISBN 978-88-6938-323-6 &nbsp;·&nbsp; 2024</div>
+  <div class="header-divider"></div>
+</div>
+
+<div class="container">
+<div class="tabs-wrapper">
+
+  <!-- ──────────────── NAV ──────────────── -->
+  <div class="section-label">Seleziona il capitolo</div>
+  <div class="tabs-nav" role="tablist">
+    <button class="tab-btn active" role="tab" onclick="showTab('intro')" id="btn-intro">
+      <span class="tab-num">I</span>Introduzioni
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('trissino')" id="btn-trissino">
+      <span class="tab-num">1</span>Trissino
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('equicola')" id="btn-equicola">
+      <span class="tab-num">2</span>Equicola
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('chiabrera')" id="btn-chiabrera">
+      <span class="tab-num">3</span>Chiabrera
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('osio')" id="btn-osio">
+      <span class="tab-num">4</span>Osio
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('jannaccone')" id="btn-jannaccone">
+      <span class="tab-num">5</span>Jannaccone
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('coppo')" id="btn-coppo">
+      <span class="tab-num">6</span>Metrica barbara
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('davoli')" id="btn-davoli">
+      <span class="tab-num">7</span>Sinalefe
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('roncen')" id="btn-roncen">
+      <span class="tab-num">8</span>Canzonetta
+    </button>
+  </div>
+
+  <!-- ══════════════ PANEL 0: INTRODUZIONI ══════════════ -->
+  <div class="tab-panel active" id="panel-intro" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">I</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Testi Introduttivi</div>
+        <div class="panel-title">Preambolo &amp; Introduzione al volume</div>
+        <div class="panel-author">Elisabetta Selmi <span>· Luca Zuliani</span></div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">A guisa di preambolo — Elisabetta Selmi</div>
+      <div class="content-text">
+        <p>Selmi, direttrice della collana, apre il volume con una riflessione teorica di ampio respiro sulla <strong>trattatistica metrica</strong> come forma privilegiata di "ragione metrica" nella storia letteraria italiana. Il suo testo non è una semplice presentazione, ma un vero e proprio saggio che ripercorre la dialettica tra metro e stile dall'antichità al Novecento.</p>
+        <p>Il punto di partenza è il <em>De vulgari eloquentia</em> di Dante, dove la teoria della <strong>canzone</strong> come genus nobilissimum della metrica romanza pone già le basi per una grammaticalizzazione delle forme. Selmi mostra come Dante costruisca un vocabolario tecnico fondativo (fronte, piedi, sirma, volta, concatenatio, combinatio) che avrà fortuna duratura. Il passo successivo è Petrarca, che amplifica l'escursione stilistica della canzone muovendosi verso nuovi criteri di armonia versale, allontanandosi dalla gerarchia dantesca senza mai rinunciarvi del tutto.</p>
+      </div>
+      <div class="pullquote">
+        «Forme chiuse e forme aperte, è problema di scarso interesse. Tutte le buone liriche sono chiuse e aperte insieme: obbediscono a una legge, anche se invisibile.»
+        <cite>— Montale, citato da Selmi come emblema del problema</cite>
+      </div>
+      <div class="content-text">
+        <p>La curatrice insiste sull'importanza di uno <strong>sguardo diacronico</strong> capace di valorizzare la trattatistica metrica senza cadere in teleologismi positivistici. La critica contemporanea tende a svalutare questa tradizione come "esercizio antiquario", ma Selmi mostra che molte questioni sollevate dai trattati — la rima, il verso sciolto, l'endecasillabo — rimangono aperte e rilevanti. Particolarmente esemplare è il lungo dibattito sull'endecasillabo sciolto, che dal Gravina al Frugoni all'Algarotti si intreccia con la disputa sulla rima e la "monotonia" del metro italiano a confronto con quelli francesi.</p>
+        <p>L'obiettivo del volume — spiega Selmi — è dimostrare che risalire la corrente dei trattati di metrica significa comprendere come si sia formata la coscienza critica della tradizione poetica volgare, e come ogni innovazione si sia sempre misurata con il canone esistente.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Introduzione — Luca Zuliani</div>
+      <div class="content-text">
+        <p>Zuliani offre un'introduzione più tecnica e analitica, che spiega <em>perché</em> studiare i trattati di metrica sia metodologicamente indispensabile. La ragione fondamentale è che <strong>il modo in cui i versi vengono percepiti e creati cambia nel tempo</strong>: i trattati coevi forniscono informazioni su questa percezione che non sono più recuperabili altrimenti.</p>
+        <p>L'esempio più lampante riguarda l'<strong>endecasillabo</strong>: le descrizioni medievali sono sorprendentemente superficiali, perché — come osservò Contini — esisteva un'«abilità sonettistica a noi negata», distribuita universalmente tra poeti, notai e chirurghi. Solo quando questa competenza collettiva si è erosa, a partire dal Novecento, si è sentita la necessità di descrivere analiticamente i meccanismi del verso.</p>
+      </div>
+      <div class="two-col">
+        <div class="col-box">
+          <h4>Problemi principali nell'uso dei trattati</h4>
+          <ul>
+            <li>Terminologia tecnica molto oscillante nei secoli</li>
+            <li>I trattatisti spesso <em>canonizzano</em> più che descrivere</li>
+            <li>Le fonti citate mascherano influenze reali (es. Chiabrera e Ronsard)</li>
+            <li>Difficile distinguere parti descrittive da parti normative</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h4>Il filo rosso del volume</h4>
+          <ul>
+            <li>Ogni innovazione viene ricondotta alla tradizione</li>
+            <li>Le auctoritates servono a legittimare, non solo a illustrare</li>
+            <li>Il canone si costruisce progressivamente attraverso i trattati</li>
+            <li>Canonizzare ed escludere sono due facce dello stesso gesto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="content-text">
+        <p>Zuliani anticipa poi i singoli contributi, segnalando il caso esemplare di <strong>Chiabrera</strong>, i cui dialoghi sembrano descrivere le proprie innovazioni metriche ma in realtà le inseriscono — talvolta capziosamente — nella tradizione italiana o classica, tacendo le fonti francesi. Lo stesso accade con <strong>Osio</strong>, che interpreta le norme del verso attraverso la teoria musicale pitagorica, e con <strong>Jannaccone</strong> e <strong>Coppo</strong>, che nel XIX secolo percepiscono la crisi del sillabismo e la nascita del verso libero come un processo evolutivo ricollegato comunque agli accenti "classici".</p>
+        <p>Il <em>Leitmotiv</em> conclusivo è chiaro: la trattatistica metrica italiana, attraverso i secoli, racconta la storia di come ogni novità formale abbia cercato — e trovato — una legittimazione nel passato.</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Diacronia metrica</span>
+      <span class="concept-tag">Canone volgare</span>
+      <span class="concept-tag">Endecasillabo</span>
+      <span class="concept-tag">Canonizzazione vs. descrizione</span>
+      <span class="concept-tag">De vulgari eloquentia</span>
+      <span class="concept-tag">Verso libero</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ══════════════ PANEL 1: TRISSINO ══════════════ -->
+  <div class="tab-panel" id="panel-trissino" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">1</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Parte Prima · XVI–XVIII sec.</div>
+        <div class="panel-title">Canone e forme della lirica volgare nella <em>Poetica</em> di Trissino</div>
+        <div class="panel-author">Nicolò Magnani <span>· Scuola Normale Superiore</span></div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il trattato e il suo progetto</div>
+      <div class="content-text">
+        <p>Gian Giorgio Trissino (1478–1550) è una figura eterodossa del primo Rinascimento italiano. Celebre soprattutto per le sue battaglie nella "questione della lingua" — dove si oppose al modello bembino difendendo un volgare "italiano" o "cortigiano" non esclusivamente toscano —, la sua influenza sulla poetica è altrettanto profonda ma meno studiata. Il saggio di Magnani indaga le sei <em>Divisioni della Poetica</em> (pubblicate in due riprese: I–IV nel 1529, V–VI nel 1562) alla ricerca del <strong>canone di autori</strong> che Trissino assume come riferimento.</p>
+        <p>Il trattato è programmaticamente aristotelico: segue la struttura della <em>Poetica</em> di Aristotele, trattando gli strumenti della mimesi poetica (lingua nelle divisioni I–IV; forme strofiche nelle III–IV) e poi oggetti e modi (V–VI). Ma l'aristotelismo di Trissino non è pura filosofia: è anche uno strumento per legittimare la propria concezione della poesia volgare contro la Summa di Antonio da Tempo (il principale manuale medievale) e, indirettamente, contro il bembismo.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Come Trissino costruisce il canone</div>
+      <div class="content-text">
+        <p>Magnani individua il luogo chiave del trattato nelle <strong>divisioni III e IV</strong>, dove Trissino sostituisce gli esempi fittizi di Antonio da Tempo con esempi reali tratti dalla tradizione lirica volgare. Qui emerge un canone ampio e policentrico, molto diverso da quello bembino.</p>
+        <p>Nelle sezioni sulla struttura del verso (II divisione), <strong>Petrarca</strong> domina con 19 citazioni nella sezione sugli accenti. Ma nelle divisioni III e IV, il canone si allarga significativamente: Cino da Pistoia sale al 20% delle citazioni, Dante e Guittone d'Arezzo si attestano al 10% ciascuno, e il restante 27% è distribuito tra i poeti <strong>siciliani</strong> delle origini (Giacomo da Lentini, Guido delle Colonne, Rinaldo d'Aquino, Federico II, Pier delle Vigne…), Cavalcanti, Bonagiunta, Lorenzo de' Medici, Boccaccio.</p>
+      </div>
+      <div class="info-box">
+        <strong>Il criterio del canone trissiniano</strong>
+        Trissino non costruisce il canone sulla sola fedeltà linguistica (come Bembo), ma su criteri estetici di natura prevalentemente <em>ritmica</em>: seleziona autori che dimostrano «perizia tecnica» nell'uso del metro e della rima, e che generano «risonanzia» — ossia qualità musicale e sonorità del verso. Per questo può includere poeti come Guittone, che Bembo avrebbe escluso per ragioni linguistiche.
+      </div>
+      <div class="content-text">
+        <p>La tesi centrale di Magnani è che il canone trissiniano sia determinato da ragioni <strong>metriche prima che linguistiche</strong>. Trissino ragiona da metricologo e da aristotelico: la selezione dei <em>boni auctores</em> risponde al criterio del "ben poetare" inteso come uso equilibrato degli strumenti tecnici, e soprattutto della gestione del ῥυθμός. Il risultato è un canone che include autori che Bembo non avrebbe mai preso in considerazione.</p>
+        <p>Paradossalmente però, l'esito finale converge in parte col petrarchismo: anche Trissino tende verso un endecasillabo regolare e pulito, con una preferenza per le soluzioni ritmiche più frequenti nei <em>Fragmenta</em>. Magnani conclude che Trissino «sembra tuttavia aspirare a un petrarchismo esasperato», nel senso di un'accentuazione delle istanze "panitaliane" perseguite dai <em>Rerum vulgarium fragmenta</em>.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">L'analisi dell'endecasillabo e la polemica col bembismo</div>
+      <div class="content-text">
+        <p>Nella II divisione, Trissino affronta la struttura interna del verso attraverso un sistema di analisi classicista: assimila le sillabe accentate ai tempi forti dei piedi giambici classici. Il risultato — che Magnani definisce «contorto procedimento analitico» — è in realtà un modo originale (ed eccentrico) di enunciare la regola fondamentale dell'endecasillabo: <strong>accento obbligatorio sulla 10ª sillaba e almeno uno fra 4ª e 6ª</strong>. Trissino non lo dice mai così chiaramente, preferendo avvolgerlo in un sistema di coriambi, epitriti e proceleusmatici che ne mascherano la semplicità.</p>
+        <p>La polemica con Bembo è esplicita nelle divisioni V–VI, dove Trissino accusa i petrarchisti — Bembo e Sannazaro in particolare — di non saper distinguere i madrigali dalle ballate, né le ballate dalle canzoni. La critica non riguarda la lingua o lo stile, ma la <strong>competenza tecnica metrica</strong>: i petrarchisti ignorano i generi al di fuori di sonetto e canzone, mentre i "buoni autori" della tradizione — i siciliani, i provenzalisti, lo stesso Dante — avevano padroneggiato l'intero repertorio.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Le Rime come dimostrazione pratica</div>
+      <div class="content-text">
+        <p>Magnani conclude con un'analisi delle <em>Rime</em> di Trissino come <strong>verifica empirica</strong> del canone teorico. Tutti e cinque i generi riconosciuti come canonici (sonetto, canzone, ballata, madrigale, serventese) sono presenti nella raccolta, a riprova della coerenza tra teoria ed esercizio. Le soluzioni lessicali rispecchiano la "mescolanza forzosa" del volgare illustre, mentre gli schemi rimici corrispondono quasi integralmente a quanto prescritto nelle divisioni III–IV. Le eccezioni (alcune combinazioni di terzine più rare) sono minime o legate a esperimenti di matrice classicheggiante esplicitamente presentati come tali.</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Poetica di Trissino</span>
+      <span class="concept-tag">Canone policentrico</span>
+      <span class="concept-tag">Antonio da Tempo</span>
+      <span class="concept-tag">Bembismo</span>
+      <span class="concept-tag">Endecasillabo</span>
+      <span class="concept-tag">Poeti siciliani</span>
+      <span class="concept-tag">Volgare illustre</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ══════════════ PANEL 2: EQUICOLA ══════════════ -->
+  <div class="tab-panel" id="panel-equicola" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">2</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Parte Prima · XVI–XVIII sec.</div>
+        <div class="panel-title"><em>«Li più antiqui de' quali habia loro scripti possuto vedere»</em>:<br>alcune fonti per le Institutioni di Mario Equicola</div>
+        <div class="panel-author">Marco Giorgi <span>· Università degli Studi di Roma Tre</span></div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il trattato e la sua storia editoriale</div>
+      <div class="content-text">
+        <p>Le <em>Institutioni al comporre in ogni sorte di Rima della lingua volgare</em> di Mario Equicola (1470?–1525) sono un libretto di cinquanta pagine non numerate, pubblicato postumo a Milano nel 1541 per i tipi di Francesco Minzio Calvo. Equicola — cortigiano gonzaghesco, segretario di Isabella d'Este, autore del celebre <em>Libro de natura de amore</em> — morì nel luglio 1525 riuscendo a licenziare in extremis il suo <em>opus maius</em> ma lasciando le <em>Institutioni</em> in evidente stato di provvisorietà.</p>
+        <p>Già Dionisotti nel 1964 invitava a fare chiarezza critica su questa «bizzarra e incondita riesumazione». Giorgi risponde a quell'invito con un'analisi approfondita delle fonti, della datazione e della struttura interna del trattato, giungendo a conclusioni importanti su come si potesse — o non si potesse — conoscere la poesia delle origini nei primi decenni del Cinquecento.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il problema: la poesia delle origini come nebulosa</div>
+      <div class="content-text">
+        <p>Il punto di partenza del saggio è una constatazione sorprendente: nella trattatistica di fine Quattrocento e primo Cinquecento, la tradizione poetica due-trecentesca era praticamente ignota. I nomi citati da Petrarca nel <em>Triumphus cupidinis</em> (i due Guidi, Guittone, i Siciliani…) erano quasi del tutto opachi persino per letterati di professione. Giorgi illustra questo attraverso i commenti ai <em>Trionfi</em> di Bernardo Ilicino (1475) e del commentatore della stampa Portilia (1473): il primo ammette di non saperne nulla, il secondo arriva a descrivere Guittone d'Arezzo come un uomo «arrogante e superbo» sulla base di una lettura errata del testo petrarchesco.</p>
+      </div>
+      <div class="pullquote">
+        «La tradizione lirica due-trecentesca doveva apparire come un oggetto misterioso, una nebulosa indistinta da cui emergevano nitidamente soltanto le figure dei grandi trecentisti.»
+        <cite>— Giorgi, sintetizzando lo stato delle conoscenze attorno al 1500</cite>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Le fonti di Equicola: dall'Escorialense alla Raccolta Aragonese</div>
+      <div class="content-text">
+        <p>Giorgi ricostruisce le due fasi principali della formazione delle conoscenze di Equicola sulla poesia antica. Nella <strong>prima fase</strong> (testo base del <em>Libro de natura de amore</em>, prima del 1509), la fonte principale era il canzoniere <strong>Escorialense</strong> (Real Biblioteca de El Escorial, ms. lat. e.III.23), una raccolta singolare che contiene componimenti di poeti altrimenti sconosciuti: Nuccio Coltraro da Siena, Boetcio da Reggio, Altrovandino, Guido Novello da Polenta. Questi nomi compaiono ancora in una variante cassata del <em>Libro</em> ms.</p>
+        <p>Nella <strong>seconda fase</strong> (dopo il gennaio 1512), Equicola ebbe accesso alla <em>raccolta Aragonese</em>: la grande silloge di poeti volgari commissionata da Lorenzo de' Medici per Federico d'Aragona, che Isabella d'Este ottenne in prestito dalla cognata Isabella del Balzo. Questa acquisizione fu rivoluzionaria: permise ad Equicola di conoscere un vasto corpus di autori eccellenti — Dino Frescobaldi, Lapo Gianni, Guinizzelli, Cavalcanti, Cino, Bonagiunta — che entrarono stabilmente nel canone delle <em>Institutioni</em>.</p>
+      </div>
+      <div class="info-box">
+        <strong>Cronologia del trattato</strong>
+        Il <em>terminus post quem</em> della composizione è il gennaio 1512 (accesso alla raccolta Aragonese). Il <em>terminus ante quem</em> è il 13 maggio 1520, quando una lettera di Girolamo Cittadini attesta che il testo circolava già per ottenere pareri. Le postille finali del trattato stampato (siglate "ban." e "Claricio") sono di Bandello e di Girolamo Claricio, e corrispondono a note marginali apposte sull'esemplare circolato tra gli amici.
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Struttura del trattato e uso delle fonti metriche</div>
+      <div class="content-text">
+        <p>La sezione metrica delle <em>Institutioni</em> (cc. 11r–25v) segue uno schema ricorrente: proposizioni teoriche generali → ampia esemplificazione dai testi degli autori antichi → citazione della <em>Summa</em> di Antonio da Tempo come auctoritas metrica conclusiva. Giorgi mostra che la <em>Summa</em> è usata non come guida principale, ma come <strong>puntello normativo</strong> finale: Equicola di fatto preferisce ragionare sui testi reali (la raccolta Aragonese) piuttosto che sulle categorie astratte del trattato medievale.</p>
+        <p>Particolarmente istruttive sono le imprecisioni di Equicola nella citazione di Antonio da Tempo: sulla ballata, dimentica le due mutazioni; sul sonetto, confonde lo schema delle terzine. Giorgi suggerisce che Equicola probabilmente <strong>non avesse sotto mano un esemplare della Summa</strong> durante la stesura, e che si affidasse ai propri appunti e ricordi.</p>
+        <p>L'ordinamento dei generi nel trattato — canzone, ballata, sestina, madrigale, sonetto, ottava rima, terzetti, rotondello, moto confetto — rivela la <strong>preferenza di Equicola per la canzone</strong> come genere sommo, capofonte di tutti gli altri (un'inversione rispetto alla gerarchia di Antonio da Tempo, che metteva il sonetto al primo posto). Il Petrarca delle canzoni è il vertice assoluto del canone critico equicoliano.</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Mario Equicola</span>
+      <span class="concept-tag">Raccolta Aragonese</span>
+      <span class="concept-tag">Canzoniere Escorialense</span>
+      <span class="concept-tag">Antonio da Tempo</span>
+      <span class="concept-tag">Poesia delle origini</span>
+      <span class="concept-tag">Isabella d'Este</span>
+      <span class="concept-tag">Classicismo multipolare</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ══════════════ PANEL 3: CHIABRERA ══════════════ -->
+  <div class="tab-panel" id="panel-chiabrera" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">3</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Parte Prima · XVI–XVIII sec.</div>
+        <div class="panel-title">Anomalie trattatistiche chiabreresche:<br>minima metrica nelle prose dialogiche</div>
+        <div class="panel-author">Vanessa Iacoacci <span>· Università Sapienza di Roma</span></div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Chiabrera e la sua trattatistica "anomala"</div>
+      <div class="content-text">
+        <p>Gabriello Chiabrera (1552–1638) è il massimo innovatore metrico italiano tra Cinque e Seicento: il suo sperimentalismo tocca ogni forma e metro, introducendo versi brevi di derivazione pindarica, strofe epodiche, misure anisosillabiche, rime sdrucciole e tronche, termini esotici e composti alla greca. Iacoacci studia le prose dialogiche con cui Chiabrera ha teorizzato — o, meglio, <em>giustificato</em> — queste innovazioni, definendole una <strong>trattatistica anomala</strong>.</p>
+        <p>Il corpus è composto da cinque <em>Dialoghi dell'arte poetica</em>: <em>Il Vecchietti</em>, <em>L'Orzalesi</em>, <em>Il Geri</em>, <em>Il Bamberini</em> e <em>Il Forzano</em>. Quattro di questi furono pubblicati postumi (il primo nel 1811, gli altri nel 1826–1830); solo <em>Il Forzano</em> uscì in vita dell'autore (1626). La denominazione unitaria <em>Dialoghi dell'arte poetica</em> fu coniata da Gamba nell'edizione veneziana del 1830.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">I cinque dialoghi: contenuti e strategie argomentative</div>
+      <div class="content-text">
+        <p><strong>Il Vecchietti</strong> discute del verso eroico e della possibilità di verseggiare senza rima. Il punto di partenza è Dante (il cui endecasillabo in terza rima non convince il protagonista), e si sviluppa una rassegna di sperimentatori — Tolomeo, Trissino, Tasso, Alamanni — che hanno tentato il verso sciolto. La conclusione è una difesa dello sciolto attraverso esempi di violenza rimica in Dante, Petrarca e Ariosto. La figura di <strong>Colombo</strong> appare come emblema del cambiamento innovativo.</p>
+        <p><strong>L'Orzalesi</strong> si concentra sulla varietà rimica e sulle strofe epodiche di derivazione classica (strofe, antistrofe, epodo). Chiabrera rivendica — per bocca dei personaggi — la derivazione pindarica delle proprie canzoni, citando Trissino come precedente italiano. Tace però sistematicamente la fonte <em>reale</em>: la poesia della Pléiade francese (Ronsard).</p>
+        <p><strong>Il Geri</strong> giustifica l'uso di versi diversi dall'endecasillabo e dal settenario, citando Pindaro, Archiloco, Fedro e Orazio. Il cuore dell'argomentazione è che «se la spagnuola e la francese […] sono ricche per varietà di versi, non pare buon consiglio che la toscana stia con due qualità di versi solamente». Il dialogo si chiude invocando <strong>Colombo e Galileo</strong> come emblemi del progresso scientifico applicabile alla poesia.</p>
+        <p><strong>Il Bamberini</strong> tratta degli "ardimenti" retorici e lessicali: la rima (che serve perché «il fine del verso è la parte maggiore ascoltata»), le strofe brevi o lunghe in rapporto al canto, l'uso di forestierismi e di vocaboli composti, la sineddoche. La conclusione è che «ogni cosa poetando si può fare, purché bene si faccia».</p>
+        <p><strong>Il Forzano</strong>, unico pubblicato in vita, è un'analisi approfondita del sonetto 274 dei <em>Rerum vulgarium fragmenta</em> (<em>Se lamentar augelli</em>). La cornice, ambientata nella villa Siracusa di Chiabrera presso Savona, è la più elaborata e autobiografica, con l'amico storico Verzellino come personaggio.</p>
+      </div>
+      <div class="pullquote">
+        «Chi vuole altro dal mio Parnaso, non lo cerchi da me.»
+        <cite>— Chiabrera a Giustiniani, 1637 (citato da Iacoacci)</cite>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">L'anomalia: giustificare o descrivere?</div>
+      <div class="content-text">
+        <p>L'analisi di Iacoacci mostra come l'anomalia dei dialoghi chiabrereschi sia duplice. Da un lato, <strong>formale</strong>: il dialogo come genere era già consolidato (Bruno, Galilei), ma Chiabrera sceglie di non pubblicarlo — eccetto il Forzano — quasi nascondendo il suo manifesto programmatico. Da un altro lato, <strong>contenutistica</strong>: i dialoghi non descrivono le innovazioni chiabreresche ma le <em>giustificano</em>, inserendole nella tradizione classica greca e latina (Pindaro, Saffo, Anacreonte) e omettendo o minimizzando le fonti francesi.</p>
+        <p>Questa dinamica di autogiustificazione è confermata dai numerosi passaggi in cui i personaggi dei dialoghi esortano a tenere segrete le loro discussioni di fronte agli accademici toscani: «Troviamoci soli, ché non sono li strani ragionamenti da divolgarsi». La "trattatistica anomala" è dunque anche una trattatistica <em>clandestina</em>, che il Savonese conduce con se stesso prima ancora che con gli altri.</p>
+        <p>Iacoacci conclude che i dialoghi formano, insieme alle lettere e ai testi prefatori, un <strong>manifesto programmatico coerente</strong> — steso in cinquantasei anni di attività poetica — che riconferma Chiabrera come un consapevole rivoluzionario metrico.</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Gabriello Chiabrera</span>
+      <span class="concept-tag">Dialoghi dell'arte poetica</span>
+      <span class="concept-tag">Verso sciolto</span>
+      <span class="concept-tag">Strofe epodiche</span>
+      <span class="concept-tag">Pindaro</span>
+      <span class="concept-tag">Pléiade francese</span>
+      <span class="concept-tag">Trattatistica anomala</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ══════════════ PANEL 4: OSIO ══════════════ -->
+  <div class="tab-panel" id="panel-osio" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">4</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Parte Prima · XVI–XVIII sec.</div>
+        <div class="panel-title">Ragioni musicali e ragioni metriche:<br><em>L'armonia del nudo parlare</em> di Teodato Osio</div>
+        <div class="panel-author">Francesco Valese <span>· Università di Genova</span></div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">L'autore e il trattato</div>
+      <div class="content-text">
+        <p>Teodato Osio (Milano, 1605–1673) è un avvocato e trattatista milanese quasi del tutto sconosciuto agli studi metrici, eccezion fatta per una breve menzione di Benedetto Croce e un'analisi di Giovanni Pozzi, che lo definì «singolarissimo pensatore e pieno di fresche verità». Il suo trattato <em>L'armonia del nudo parlare con ragione di numeri pitagorici</em> (Milano, Carlo Ferrandi, 1637) è il <strong>primo testo mandato in stampa</strong> da Osio e l'unico scritto in italiano.</p>
+        <p>L'obiettivo dichiarato del trattato è trovare nei numeri pitagorici e nella teoria musicale un <strong>principio comune</strong> alla versificazione latina e volgare. L'opera è divisa in tre parti: la prima sui fondamenti dell'armonia musicale (modi, intervalli), la seconda sulla metrica latina, la terza sulla metrica volgare italiana. Valese si concentra principalmente sulla terza parte.</p>
+      </div>
+      <div class="info-box">
+        <strong>Il titolo e le sue varianti</strong>
+        Il manoscritto autografo (Biblioteca Ambrosiana, N 125 sup.) mostra che in origine il titolo era «Della occulta musica del verso», poi corretto in «Della nuda musica del verso» e infine in <em>L'armonia del nudo parlare</em>. Il riferimento è alla formula aristotelica dei «τοῖς λόγοις ψιλοῖς» (la poesia epica come "nudi parlari", cioè metro senza accompagnamento musicale) — una fonte del tutto inusuale per la metricologia del Seicento.
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il sistema: da Pitagora alla metrica volgare</div>
+      <div class="content-text">
+        <p>Il principio fondamentale di Osio è che le stesse proporzioni numeriche pitagoriche regolano sia l'armonia musicale che la struttura del verso. L'<strong>endecasillabo</strong> corrisponde all'intervallo del diapason (ottava, la più perfetta tra le consonanze), il <strong>settenario</strong> alla diapente (quinta), il <strong>quinario</strong> alla diatessaron (quarta). I versi imparisillabi (trisillabo, quinario, settenario) hanno schema accentuale giambico; i parisillabi (quaternario, senario, ottonario) sono interpretati come secondi emistichi dell'endecasillabo.</p>
+        <p>Osio ammette il concetto di piede anche nella metrica italiana, ma considera quasi tutte le sillabe come lunghe, individuando come uniche brevi («tempi correnti») le sillabe atone di una parola sdrucciola in punta di verso. Da questo sistema deriva la sua controversa tesi sull'equivalenza quantitativa tra endecasillabo ed esametro — basata su un lungo calcolo delle quantità — che esporrà più distesamente nel <em>Cadmeia seges</em> del 1653.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Le forme strofiche: la grande originalità di Osio</div>
+      <div class="content-text">
+        <p>La parte più originale — e più moderna — del trattato riguarda la trattazione delle <strong>rime e delle forme strofiche</strong>, dove Osio sviluppa un'analisi acuta del rapporto tra struttura metrica e struttura sintattica. Il principio fondamentale è che «il numero musico dal senso letterale non sia discordante»: il periodo sintattico non può mai eccedere le sezioni strutturali di una strofa.</p>
+        <p>Per il <strong>sonetto</strong>, Osio preferisce le rime incrociate nelle quartine (ABBA ABBA) perché creano un equilibrio tra unità rimica e diversità sintattica: alla diversità di rima corrisponde un'unità di periodo, mentre l'unità rimica cade sulla pausa sintattica, generando tensione e risoluzione. Per le terzine, distingue tra lo schema alternato (CDC DCD, adatto per «materia amorosa ed effeminata») e quello replicato (CDE CDE, preferito per i «soggetti eroici»).</p>
+        <p>Per la <strong>canzone</strong>, Osio analizza la prima strofa di <em>Rvf</em> CCCLX con straordinaria precisione, mostrando come la concatenatio (il verso-chiave che collega piedi e volta) cada esattamente sulla pausa sintattica, creando l'equilibrio armonico che per lui è il modello ideale. Contesta poi Sannazaro per una strofa in cui il periodo ignorava i confini dei piedi.</p>
+        <p>Particolarmente affascinante è il trattamento della <strong>sestina</strong>: pur riconoscendo che le sue rime irrelate dovrebbero renderla inaccettabile dal suo sistema, Osio la ammette perché la sua «armonia flebile» la rende «maravigliosamente» adatta alla imitazione del dolore e della tristezza — quasi un'antesignana del correlativo oggettivo.</p>
+      </div>
+      <div class="pullquote">
+        «La sestina è poema dolorosissimo, la cui composizione metrica risulta perfettamente adatta a esprimere dolore e tristezza; e proprio per questa sua efficacia nel trasmettere tali passioni Osio non la disdegna nemmeno nel suo canzoniere.»
+        <cite>— Valese, sintetizzando la posizione di Osio sulla sestina</cite>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Isolamento e ricezione del trattato</div>
+      <div class="content-text">
+        <p>Valese sottolinea l'isolamento del trattato nel panorama della metricologia secentesca: probabilmente non lo conobbe Tommaso Stigliani (che pure Osio critica aspramente per la sua resa del metro saffico), né tantomeno Juan Caramuel y Lobkowitz. L'unica eccezione significativa è Ireneo Affò, che nel <em>Dizionario precettivo</em> del 1777 dimostra di conoscere la terza parte dell'<em>Armonia</em> e ne apprezza l'autore come «delle musiche leggi peritissimo».</p>
+        <p>L'eredità reale del trattato è però la <strong>sensibilità per il rapporto metro-sintassi</strong>, che Valese riconosce come il contributo più duraturo e moderno di Osio alla riflessione metricologica.</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Teodato Osio</span>
+      <span class="concept-tag">Pitagorismo</span>
+      <span class="concept-tag">Armonia musicale e metro</span>
+      <span class="concept-tag">Metro-sintassi</span>
+      <span class="concept-tag">Endecasillabo e diapason</span>
+      <span class="concept-tag">Sestina</span>
+      <span class="concept-tag">Metrica barbara (ante litteram)</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ══════════════ PANEL 5: JANNACCONE ══════════════ -->
+  <div class="tab-panel" id="panel-jannaccone" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">5</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Parte Seconda · XIX–XX sec.</div>
+        <div class="panel-title"><em>«Una musica intessuta di pensieri e sentimenti»</em>:<br>Pasquale Jannaccone metricologo</div>
+        <div class="panel-author">Federica Massia <span>· Università di Pavia</span></div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Un economista-metricologo</div>
+      <div class="content-text">
+        <p>Pasquale Jannaccone (1872–1959) è ricordato principalmente come uno dei più importanti economisti italiani del Novecento — Presidente dell'Accademia delle Scienze di Torino, Senatore a vita nominato da Einaudi nel 1950 — ma la sua attività letteraria giovanile merita ben più attenzione di quella ricevuta. Massia riscopre il volume <em>La poesia di Walt Whitman e l'evoluzione delle forme ritmiche</em> (Torino, Roux Frassati, 1898) come uno dei più innovativi testi di metricologia italiana di fine Ottocento.</p>
+        <p>Il saggio è eccezionale per due ragioni: prende le mosse dall'analisi di un <strong>poeta straniero</strong> (Whitman), dimostrando il ruolo che le esperienze internazionali hanno svolto nel dibattito metrico italiano di fine Ottocento; e per la prima volta <strong>sviluppa strumenti specifici per l'analisi della metrica libera</strong>, avvalendosi della ritmica comparata internazionale (Westphal, De La Grasserie) e traducendo egli stesso i testi stranieri in italiano.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">La classificazione dei componimenti whitmaniani</div>
+      <div class="content-text">
+        <p>Jannaccone lavora sull'edizione definitiva delle <em>Leaves of Grass</em> (Deathbed Edition, 1892) e distingue tre categorie di componimenti, con crescente libertà metrica:</p>
+      </div>
+      <div class="two-col">
+        <div class="col-box">
+          <h4>1. Poemi a ritmo certo e rima</h4>
+          <ul>
+            <li>Solo tre testi (<em>O Captain! My Captain</em>, ecc.)</li>
+            <li>Struttura regolare, schemi rimici riconoscibili</li>
+            <li>Analizzabili con metrica classica tradizionale</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h4>2. Poemi a disegno ritmico netto</h4>
+          <ul>
+            <li>Strofe uniformi per numero e disposizione dei versi</li>
+            <li>Mancano rime e isosillabismo interno</li>
+            <li>Ritmo riconoscibile nella corrispondenza tra strofe</li>
+          </ul>
+        </div>
+      </div>
+      <div class="content-text" style="margin-top:16px;">
+        <p>La categoria più importante e numerosa è la terza: <strong>i poemi a ritmo vago</strong>, ossia «versi senza rima, senza strofe, senza disegno ritmico, senza misura», dove apparentemente manca qualsiasi elemento ritmico costante. È qui che Jannaccone applica gli strumenti della ritmica comparata.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il parallelismo come principio ritmico fondamentale</div>
+      <div class="content-text">
+        <p>Il contributo teorico più originale di Jannaccone riguarda l'identificazione del <strong>parallelismo logico-semantico</strong> come principio ritmico fondamentale della poesia whitmaniana e, più in generale, delle forme metriche libere. Basandosi sugli studi sul parallelismo nella poesia ebraica, Jannaccone distingue tre tipi:</p>
+        <p><strong>1. Parallelismo sintetico-grammaticale</strong>: ripetizione di strutture morfo-sintattiche. <strong>2. Parallelismo sinonimico</strong>: accostamento di pensieri analoghi. <strong>3. Parallelismo antitetico</strong>: accostamento di pensieri contrapposti.</p>
+        <p>Il punto decisivo è che in questo tipo di poesia il <strong>rythmizomenon</strong> (la materia del ritmo) non sono più le sillabe o i suoni, ma «il pensiero stesso nelle sue multiformi movenze, nelle sue sfumature, nella sua cangiante intensità». Gli elementi fonici (accenti, lunghezze) servono solo a «rivestire d'una forma più sensibile» le «ondeggiazioni del pensiero».</p>
+      </div>
+      <div class="pullquote">
+        «Nella libera poesia whitmaniana la rima non è più una omofonia di sillabe, ma una ripetizione di parole e di gruppi di parole»: la "rima psichica".
+        <cite>— Jannaccone, citato da Massia</cite>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">L'impostazione evoluzionista e la sua eredità</div>
+      <div class="content-text">
+        <p>Jannaccone interpreta il verso libero whitmaniano come l'«ultima evoluzione» di un processo storico universale: dall'originaria coincidenza di ritmo logico e fonico, alla separazione operata dalla metrica quantitativa classica (subordinazione del senso al suono), al ritorno ottocentesco del verso accentuale, fino al verso libero dove il fattore psichico-semantico governa quello fonico. Questa lettura evoluzionista — comprensibile nel clima positivista del tempo — porta Jannaccone a qualche semplificazione (tratta la libertà metrica come acquisizione progressiva, mentre forme libere e regolari coesistono già nella prima edizione delle <em>Leaves</em>).</p>
+        <p>Nonostante il limite, la fortuna del saggio fu notevole: citato positivamente da Lucini come lettura fondamentale per i «liberi verseggiatori italiani», da Sibilla Aleramo e Papini; tenuto presente da Pavese nella tesi di laurea; e infine tradotto in inglese nel 1973 (Peter Mitilineos, allievo di Gay Wilson Allen), a 75 anni dalla prima pubblicazione. Il metodo di analisi semantico-ritmica proposto da Jannaccone resta a giudizio di Massia uno strumento attuale per la poesia del verso lungo novecentesco e contemporaneo.</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Pasquale Jannaccone</span>
+      <span class="concept-tag">Walt Whitman</span>
+      <span class="concept-tag">Verso libero</span>
+      <span class="concept-tag">Parallelismo logico</span>
+      <span class="concept-tag">Rima psichica</span>
+      <span class="concept-tag">Ritmica comparata</span>
+      <span class="concept-tag">Positivismo metrico</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ══════════════ PANEL 6: COPPO ══════════════ -->
+  <div class="tab-panel" id="panel-coppo" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">6</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Parte Seconda · XIX–XX sec.</div>
+        <div class="panel-title">Ritmo e piede ritmico nei trattati di fine Ottocento.<br>Metrica barbara e simbolismo francese</div>
+        <div class="panel-author">Elena Coppo <span>· Università degli Studi di Padova</span></div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il problema: dalla sillaba all'accento</div>
+      <div class="content-text">
+        <p>Il saggio di Coppo ricostruisce una trasformazione profonda nella concezione del verso che si produce nel corso del XIX secolo, prima in Francia (dall'inizio del secolo) e poi in Italia (nell'ultimo trentennio): il passaggio da una visione prevalentemente <strong>sillabica</strong> del metro a una <strong>ritmico-accentuale</strong>. Questa trasformazione è cruciale per comprendere come sia nato il verso libero novecentesco, poiché è solo riconoscendo nell'accento il principio fondamentale del verso che diventa possibile immaginare un verso "libero" ma ritmicamente coerente.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il versante francese: da Scoppa ai simbolisti</div>
+      <div class="content-text">
+        <p>In Francia, fino al Settecento, vigeva la teoria tradizionale del verso basata sul <em>nombre de syllabes</em>: l'accento era considerato un fatto puramente linguistico, non pertinente dal punto di vista metrico. La versificazione francese risultava così isolata rispetto agli altri sistemi metrici europei.</p>
+        <p>La svolta arriva con <strong>Antonio Scoppa</strong>, un italiano del tutto sconosciuto in patria, che pubblica nel 1811 a Parigi un trattato sostenendo che anche il verso francese, come l'italiano, si fonda su un principio accentuale — e che dalla combinazione di sillabe accentate e non accentate nascono piedi analoghi a quelli classici. Scoppa confonde "piede" con "parola" e il suo sistema è difettoso, ma l'opera fu accolta con favore perché consentiva di mettere il verso francese sullo stesso piano degli altri sistemi europei.</p>
+        <p>Seguono <strong>Vaultier</strong> (1840), che analizza l'alessandrino in termini di "groupes rythmiques" — parole o gruppi di parole che presentano un'idea completa e dopo cui si può fare una breve pausa —, e <strong>Quicherat</strong> (1850), che definisce per primo l'alessandrino come verso di quattro accenti (due fissi, due mobili) anziché di dodici sillabe. Questi concetti vengono poi ripresi da <strong>Gustave Kahn</strong>, il principale teorico del <em>vers libre</em>, che nel 1897 definisce il verso libero come «un frammento il più breve possibile che presenti una pausa di voce e di senso» — formulazione quasi identica a quella di Vaultier per il groupe rythmique.</p>
+      </div>
+      <div class="pullquote">
+        «Il principio generale di tutta la versificazione consiste in un numero determinato di piedi, o sillabe accentate, e nella successione armoniosa di questi piedi in rapporto multiplo, doppio, triplo o quadruplo.»
+        <cite>— Louis Bonaparte (1825), citato da Coppo come tappa del processo</cite>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il versante italiano: Zambaldi, Solerti, Fraccaroli</div>
+      <div class="content-text">
+        <p>In Italia il percorso è diverso, perché la componente accentuale era già riconosciuta come pertinente nel verso italiano. Ma è possibile osservare, nei trattati di metrica del XIX secolo, un processo parallelo a quello francese: una presa di coscienza della crisi del sillabismo e una tendenza a descrivere il verso non in termini di sillabe ma di accenti, piedi e ritmo.</p>
+        <p><strong>Francesco Zambaldi</strong>, nel suo <em>Il ritmo dei versi italiani</em> (1874), è il precursore: classifica i versi italiani in base agli accenti fissi e mobili, e li rappresenta addirittura attraverso la notazione musicale (il senario come successione di sei note, con la 2ª e la 5ª in battuta forte). Per l'endecasillabo individua quattro "accidenti ritmici" — due principali (tesi) e due secondari (arsi) — in una descrizione che ricorda quella di Quicherat per l'alessandrino.</p>
+        <p><strong>Angelo Solerti</strong>, nel <em>Manuale di metrica classica italiana ad accento ritmico</em> (1886), collega esplicitamente questo approccio al dibattito sulla <strong>metrica barbara carducciana</strong>. Critica Carducci per l'approssimazione del sistema barbaro, ma condivide il principio fondamentale: «alcun altro principio non può esservi per il verso italiano» se non l'accento. <strong>Giuseppe Fraccaroli</strong>, in <em>D'una teoria razionale di metrica italiana</em> (1887), parte proprio dalla pubblicazione delle <em>Odi barbare</em> per teorizzare un verso italiano fondato su accenti e piedi analoghi a quelli classici.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">La convergenza: barbara e simbolismo come origini del verso libero</div>
+      <div class="content-text">
+        <p>La tesi conclusiva di Coppo è che nel passaggio tra Ottocento e Novecento si produce una <strong>convergenza tra il modello simbolista francese e il modello barbaro italiano</strong>, entrambi fondamentali per la nascita del verso libero in Italia. La metrica barbara aveva già acclimatato versi più lunghi dell'endecasillabo, favorito la polimetria e la variazione ritmica, e soprattutto contribuito al definitivo riconoscimento dell'accento come principio strutturante del verso italiano. Il simbolismo francese portava invece il concetto di "piede ritmico" semantico e la teorizzazione del vers libre.</p>
+        <p>Questa convergenza si realizza nei trattati della fine del secolo — Zambaldi, Solerti, Fraccaroli, Jannaccone — che formano un corpus coerente di riflessione metrica orientata verso il verso libero, pur partendo da premesse diverse (classicismo barbaro da un lato, ritmica comparata dall'altro).</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Metrica barbara</span>
+      <span class="concept-tag">Simbolismo francese</span>
+      <span class="concept-tag">Verso libero</span>
+      <span class="concept-tag">Antonio Scoppa</span>
+      <span class="concept-tag">Piede ritmico</span>
+      <span class="concept-tag">Gustave Kahn</span>
+      <span class="concept-tag">Carducci</span>
+      <span class="concept-tag">Zambaldi</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ══════════════ PANEL 7: DAVOLI ══════════════ -->
+  <div class="tab-panel" id="panel-davoli" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">7</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Parte Terza · Fenomeni metrici nei trattati</div>
+        <div class="panel-title"><em>«Quella si deve intendere e pronunziare intiera»</em>.<br>Il concorso vocalico nella trattatistica fra Tre e Cinquecento</div>
+        <div class="panel-author">Francesco Davoli</div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il fenomeno: sinalefe e dialefe</div>
+      <div class="content-text">
+        <p>Il saggio di Davoli affronta uno dei fenomeni prosodici più complessi e dibattuti nella storia della metrica italiana: il <strong>concorso vocalico</strong>, ossia la situazione in cui una parola finisce per vocale e la parola successiva inizia per vocale (o per h + vocale). In questo caso si apre la scelta tra:</p>
+        <p><strong>Sinalefe</strong>: le due sillabe si fondono in una (elision del confine sillabico), riducendo il computo sillabico del verso di una unità. <strong>Dialefe</strong>: le due sillabe rimangono distinte, contando ciascuna nel computo. La sinalefe è la norma prevalente nella versificazione italiana, ma la dialefe è ampiamente attestata nei grandi poeti medievali e rinascimentali.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">La trattatistica medievale: sommaria ma indicativa</div>
+      <div class="content-text">
+        <p>Questo è l'unico saggio del volume che prende in esame in modo sistematico anche i <strong>trattati medievali</strong>, poiché il concorso vocalico è una delle poche regole della struttura interna del verso che fu affrontata — sia pure sommariamente — già nel Medioevo. Antonio da Tempo nella <em>Summa</em> e Gidino da Sommacampagna nel <em>Tractato</em> vi accennano, ma le loro descrizioni sono incomplete e spesso contraddittorie.</p>
+        <p>La ragione della genericità medievale è la stessa indicata da Zuliani nell'introduzione: i lettori medievali possedevano una competenza pratica del verso che rendeva superflua la codificazione esplicita. Era solo quando cominciò a mancare la competenza collettiva — nella trattatistica del Tre-Quattrocento e soprattutto del Cinquecento — che la necessità di descrivere analiticamente la sinalefe e la dialefe divenne pressante.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">La norma come costruzione storica</div>
+      <div class="content-text">
+        <p>Il contributo principale di Davoli è mostrare come le <strong>regole sulla sinalefe</strong> — che nella metricologia moderna appaiono come dati neutrali — siano state storicamente <em>costruite</em> attraverso la trattatistica del Cinque e Seicento, ricorrendo a <em>auctoritates</em> latine e volgari per giustificare o condannare pratiche già esistenti nella poesia.</p>
+        <p>I trattatisti non descrivono semplicemente ciò che i poeti fanno: scelgono quali pratiche legittimare e quali stigmatizzare, costruendo una norma che è il risultato di un processo ideologico oltre che tecnico. La tensione tra sinalefe obbligatoria e dialefe ammessa rispecchia la tensione più generale tra canonizzazione e libertà espressiva che attraversa tutta la trattatistica metrica italiana.</p>
+        <p>Questo ha implicazioni importanti per la filologia: la norma della sinalefe che uno studioso applica nell'allestimento di un'edizione critica medievale non è neutrale, ma è il prodotto di una codificazione cinquecentesca che non coincide necessariamente con la prassi medievale.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Auctoritates latine e prassi volgare</div>
+      <div class="content-text">
+        <p>Un elemento costante nell'analisi di Davoli è il ruolo delle <strong>fonti latine</strong>: nei trattati del Cinquecento, le norme sulla sinalefe e dialefe vengono sempre giustificate attraverso citazioni da Cicerone, Quintiliano, Prisciano o altri grammatici antichi. Questo rinforza il meccanismo generale del volume: le innovazioni (o anche le descrizioni di pratiche già esistenti) vengono ricondotte alla tradizione autorevole, anche quando il collegamento è artificioso o forzato.</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Sinalefe</span>
+      <span class="concept-tag">Dialefe</span>
+      <span class="concept-tag">Concorso vocalico</span>
+      <span class="concept-tag">Trattatistica medievale</span>
+      <span class="concept-tag">Antonio da Tempo</span>
+      <span class="concept-tag">Norma metrica e filologia</span>
+      <span class="concept-tag">Auctoritates latine</span>
+    </div>
+  </div>
+  </div>
+
+  <!-- ══════════════ PANEL 8: RONCEN ══════════════ -->
+  <div class="tab-panel" id="panel-roncen" role="tabpanel">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <div class="panel-num">8</div>
+      <div class="panel-titles">
+        <div class="panel-part">✦ Parte Terza · Fenomeni metrici nei trattati</div>
+        <div class="panel-title">Sui versi per canzonetta nei trattati<br>(XVII–XIX secolo)</div>
+        <div class="panel-author">Francesco Roncen</div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il problema: i versi brevi tra canone e innovazione</div>
+      <div class="content-text">
+        <p>Il saggio di Roncen percorre tre secoli di trattatistica — dal Seicento all'Ottocento — per ricostruire come venissero descritti e codificati i <strong>versi brevi</strong> tipici della canzonetta: ternari, quaternari, quinari, senari, settenari "liberi" e ottonari. Si tratta delle misure versali che Chiabrera aveva rilanciate o introdotte ex novo nella tradizione italiana, traendole dalla lirica pindarica e dalla poesia della Pléiade.</p>
+        <p>Il punto di partenza è che questi versi non trovavano posto nel sistema metrico canonico della tradizione italiana, dominato dall'endecasillabo e dal settenario come misure "nobili". Inserire i versi brevi nel canone significava trovare per essi una legittimazione storica o teorica: ed è esattamente quello che la trattatistica del Seicento, Settecento e primo Ottocento si troverà a fare.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il ruolo della musica nella codificazione dei versi brevi</div>
+      <div class="content-text">
+        <p>La chiave interpretativa più importante individuata da Roncen è il <strong>nesso tra metrica e musica vocale</strong>: i trattatisti del Seicento e del Settecento spiegano la varietà dei versi brevi come risposta alle esigenze della musica contemporanea. Le canzonette di Chiabrera erano nate per essere musicate; i versi brevi — con le loro rime sdrucciole, i ritmi vivaci, l'alternanza di misure — si prestano al canto meglio dell'endecasillabo.</p>
+        <p>Questo crea un circolo virtuoso nella trattatistica: i teorici giustificano i nuovi versi citando la loro adattabilità alla musica; i musicisti — come Claudio Monteverdi, che mise in musica diverse canzonette chiabreresche — ne sanciscono il valore con la loro pratica. La legittimazione musicale supplisce alla mancanza di una legittimazione classica diretta.</p>
+      </div>
+      <div class="info-box">
+        <strong>Versi codificati e misure principali</strong>
+        I trattati del XVII–XIX secolo si confrontano soprattutto con: il <em>senario</em> (6 sillabe, con accento fisso sulla 5ª), il <em>quinario</em> (5, accento sulla 4ª), l'<em>ottonario</em> (8, con diversi schemi accentuali), il <em>quaternario</em> (4 sillabe). Tutte queste misure erano già presenti nella tradizione medievale (come parti di stanze di canzone), ma Chiabrera le autonomizza e le combina liberamente.
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">La canonizzazione attraverso i secoli</div>
+      <div class="content-text">
+        <p>Roncen mostra come la <strong>descrizione trattatistica</strong> dei versi per canzonetta evolva significativamente nei tre secoli esaminati. Nel Seicento, i trattati sono ancora incerti e spesso limitano la trattazione dei versi brevi a pochi esempi, senza sistematizzazione. Nel Settecento, con il consolidarsi dell'Arcadia e della lirica per musica, la canzonetta diventa un genere riconosciuto e i suoi versi entrano stabilmente nei manuali, anche se le descrizioni rimangono legate all'uso musicale. Nell'Ottocento, infine, con la crisi della musica vocale barocca e il declino della poesia per musica, i versi brevi vengono reinquadrati in una prospettiva puramente letteraria, spesso ricondotti — ancora una volta — ai modelli classici greci e latini.</p>
+        <p>In tutti e tre i periodi emerge il meccanismo costante: le novità chiabreresche vengono progressivamente assorbite nel canone, ma a patto di trovare un'<em>auctoritas</em> che le legittimi — musicale nel Sei-Settecento, classica nell'Ottocento.</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="section-title">Il lascito per il verso libero</div>
+      <div class="content-text">
+        <p>In parallelo con quanto mostrato da Coppo per la metrica barbara, Roncen suggerisce che la familiarizzazione con i versi brevi chiabrereschi — operata attraverso tre secoli di trattatistica — abbia contribuito a preparare il terreno per le sperimentazioni metriche novecentesche. Poeti come Pascoli e D'Annunzio si muovono in un contesto in cui la polimetria (alternanza di misure diverse nello stesso componimento) è già un'opzione codificata, anche se ancora esotica. Il verso libero del Novecento erediterà proprio questa libertà di combinare misure diverse.</p>
+      </div>
+    </div>
+
+    <div class="key-concepts">
+      <span class="concept-tag">Canzonetta</span>
+      <span class="concept-tag">Versi brevi</span>
+      <span class="concept-tag">Chiabrera</span>
+      <span class="concept-tag">Musica vocale</span>
+      <span class="concept-tag">Polimetria</span>
+      <span class="concept-tag">Monteverdi</span>
+      <span class="concept-tag">Verso libero (origini)</span>
+    </div>
+  </div>
+  </div>
+
+</div><!-- tabs-wrapper -->
+
+<div class="footer">✦ &nbsp; RIASSUNTI ELABORATI A PARTIRE DAL TESTO INTEGRALE &nbsp; ✦</div>
+</div><!-- container -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.getElementById('btn-' + id).classList.add('active');
+  window.scrollTo({ top: document.querySelector('.tabs-wrapper').offsetTop - 20, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
